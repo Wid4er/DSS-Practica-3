@@ -29,7 +29,7 @@ cd backend-p3
 ./run-local.sh
 ```
 
-El script crea `backend-p3/.env` con permisos 600. El acceso de demostración es `admin` / `admin`; `cliente` recibe una contraseña aleatoria local. Las contraseñas pueden configurarse con `P3_ADMIN_PASSWORD` y `P3_USER_PASSWORD`: mínimo 12 caracteres, salvo la clave `admin` admitida para la demo. No copies el `.env` a Git.
+El script prepara `backend-p3/.env` con permisos 600. Los accesos de demostración son `user` / `user` (USER) y `admin` / `admin` (ADMIN). Al actualizar, sustituye la antigua contraseña aleatoria de usuario por `user`, salvo que se indique una clave explícita en el entorno. Puedes configurar otras claves con `P3_ADMIN_PASSWORD` y `P3_USER_PASSWORD`: mínimo 12 caracteres, salvo las claves concretas de demo. No copies el `.env` a Git.
 
 La base nueva se crea en `backend-p3/data/dssshop-p3`. Al primer arranque se cargan cinco productos y tres almacenes ficticios; no se necesita una base anterior. No borres esta carpeta para resolver problemas de conexión.
 
@@ -38,7 +38,7 @@ En Spring Tools, el proyecto Maven a importar es **`backend-p3`**:
 1. `File → Import → Maven → Existing Maven Projects` y selecciona esa carpeta.
 2. Usa JDK 21 en la configuración de Java y en la ejecución.
 3. En `Run Configurations → Spring Boot App`, selecciona `com.ejemplo.practica1.Practica1Application`.
-4. En `Environment`, configura `P3_ADMIN_PASSWORD` y `P3_USER_PASSWORD`; el IDE no carga automáticamente el `.env` del script.
+4. En `Environment`, configura `P3_ADMIN_PASSWORD=admin` y `P3_USER_PASSWORD=user`; el IDE no carga automáticamente el `.env` del script.
 5. En `Arguments → Working directory`, selecciona la carpeta `backend-p3` para conservar la misma ubicación de H2. Ejecuta un solo servidor sobre esa base.
 
 Estos son los pasos de importación; la comprobación ejecutada fue mediante Maven/JAR desde una extracción nueva, no mediante la interfaz de un workspace nuevo de Spring Tools.
@@ -48,7 +48,7 @@ En Windows/PowerShell, con Java configurado:
 ```powershell
 cd backend-p3
 $env:P3_ADMIN_PASSWORD="admin"
-$env:P3_USER_PASSWORD=[guid]::NewGuid().ToString()
+$env:P3_USER_PASSWORD="user"
 .\mvnw.cmd spring-boot:run
 ```
 

@@ -145,7 +145,7 @@ printf 'Instalando y abriendo DSSShop...\n'
 "$ADB" -s "$serial" install -r "$PROJECT/app/build/outputs/apk/debug/app-debug.apk"
 "$ADB" -s "$serial" shell am start -n es.ugr.dss.dssshop/.MainActivity >/dev/null
 printf 'App abierta. Backend desde Android: http://10.0.2.2:%s/\n' "$PORT"
-printf 'Acceso de demostración: admin / admin.\n'
+printf 'Accesos de demostración: user / user (USER), admin / admin (ADMIN).\n'
 if [[ -n "$backend_pid" ]]; then
     printf 'Mantén esta terminal abierta. Ctrl+C detiene Spring; el emulador permanece abierto.\n'
     wait "$backend_pid"

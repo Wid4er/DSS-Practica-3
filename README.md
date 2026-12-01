@@ -39,7 +39,7 @@ cd backend-p3
 ./run-local.sh
 ```
 
-El host usa `http://localhost:8080/`; Android accede mediante `http://10.0.2.2:8080/`. Acceso de demostración local: **`admin` / `admin`**. La cuenta `cliente` recibe una contraseña aleatoria en el `.env` local del backend. La app no incorpora esas contraseñas.
+El host usa `http://localhost:8080/`; Android accede mediante `http://10.0.2.2:8080/`. Accesos de demostración local: **`user` / `user` (USER)** y **`admin` / `admin` (ADMIN)**. El script prepara la configuración local en `.env`; la app no incorpora esas contraseñas.
 
 Para Maps, copia `secrets.properties.example` a `secrets.properties`, configura tu clave de **Maps SDK for Android** restringida al paquete y firma, y recompila. Sin clave, se conserva la lista de puntos recibida de la API. La configuración de Google Cloud y sus requisitos corresponden al titular del proyecto.
 

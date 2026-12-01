@@ -57,7 +57,7 @@ class BackendIntegrationTest {
                 + first().getId() + ",\"quantity\":" + quantity + "}]}";
     }
     private long createOrder(String body) throws Exception {
-        var result = mvc.perform(post("/api/orders").with(httpBasic("cliente", TestAccounts.USER_PASSWORD))
+        var result = mvc.perform(post("/api/orders").with(httpBasic("user", TestAccounts.USER_PASSWORD))
                 .contentType(APPLICATION_JSON).content(body)).andExpect(status().isCreated()).andReturn();
         return json.readTree(result.getResponse().getContentAsString()).get("orderId").asLong();
     }
@@ -93,12 +93,13 @@ class BackendIntegrationTest {
         mvc.perform(get("/api/auth/me")).andExpect(status().isUnauthorized())
                 .andExpect(header().doesNotExist("Location"))
                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON));
-        mvc.perform(get("/api/auth/me").with(httpBasic("cliente", TestAccounts.USER_PASSWORD)))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.roles[0]").value("USER"))
+        mvc.perform(get("/api/auth/me").with(httpBasic("user", TestAccounts.USER_PASSWORD)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("user"))
+                .andExpect(jsonPath("$.roles[0]").value("USER"))
                 .andExpect(jsonPath("$.password").doesNotExist());
     }
     @Test void invalidCredentialsAre401Json() throws Exception {
-        mvc.perform(get("/api/auth/me").with(httpBasic("cliente", UUID.randomUUID().toString())))
+        mvc.perform(get("/api/auth/me").with(httpBasic("user", UUID.randomUUID().toString())))
                 .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
     }
     @Test void anonymousCannotCreateOrDeleteProducts() throws Exception {
@@ -108,11 +109,11 @@ class BackendIntegrationTest {
         assertThat(products.count()).isEqualTo(5);
     }
     @Test void ordinaryUserCannotManageProducts() throws Exception {
-        mvc.perform(post("/api/products").with(httpBasic("cliente", TestAccounts.USER_PASSWORD))
+        mvc.perform(post("/api/products").with(httpBasic("user", TestAccounts.USER_PASSWORD))
                 .contentType(APPLICATION_JSON).content("{\"name\":\"x\",\"price\":1}"))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("FORBIDDEN"));
         mvc.perform(delete("/api/products/" + first().getId())
-                .with(httpBasic("cliente", TestAccounts.USER_PASSWORD))).andExpect(status().isForbidden());
+                .with(httpBasic("user", TestAccounts.USER_PASSWORD))).andExpect(status().isForbidden());
     }
     @Test void adminCreatesAndDeletesPersistentProduct() throws Exception {
         var r = mvc.perform(post("/api/products").with(httpBasic("admin", TestAccounts.ADMIN_PASSWORD))
@@ -161,7 +162,7 @@ class BackendIntegrationTest {
     @Test void orderUsesCurrentServerPriceAndIsQueryable() throws Exception {
         Product p = first(); p.setPrice(7.35); products.save(p);
         long id = createOrder(orderBody(UUID.randomUUID(), 2));
-        mvc.perform(get("/api/orders/" + id).with(httpBasic("cliente", TestAccounts.USER_PASSWORD)))
+        mvc.perform(get("/api/orders/" + id).with(httpBasic("user", TestAccounts.USER_PASSWORD)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(14.70))
                 .andExpect(jsonPath("$.items[0].unitPrice").value(7.35));
         assertThat(orders.count()).isEqualTo(1);
@@ -171,7 +172,7 @@ class BackendIntegrationTest {
         long orderId = createOrder(orderBody(UUID.randomUUID(), 1));
         mvc.perform(delete("/api/products/" + productId).with(httpBasic("admin", TestAccounts.ADMIN_PASSWORD)))
                 .andExpect(status().isNoContent());
-        mvc.perform(get("/api/orders/" + orderId).with(httpBasic("cliente", TestAccounts.USER_PASSWORD)))
+        mvc.perform(get("/api/orders/" + orderId).with(httpBasic("user", TestAccounts.USER_PASSWORD)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.items[0].name").value("Aceite de oliva 1 L"))
                 .andExpect(jsonPath("$.total").value(9.95));
     }
@@ -180,23 +181,23 @@ class BackendIntegrationTest {
         var r = mvc.perform(post("/api/orders").with(httpBasic("admin", TestAccounts.ADMIN_PASSWORD))
                 .contentType(APPLICATION_JSON).content(body)).andExpect(status().isCreated()).andReturn();
         long id = json.readTree(r.getResponse().getContentAsString()).get("orderId").asLong();
-        mvc.perform(get("/api/orders/" + id).with(httpBasic("cliente", TestAccounts.USER_PASSWORD)))
+        mvc.perform(get("/api/orders/" + id).with(httpBasic("user", TestAccounts.USER_PASSWORD)))
                 .andExpect(status().isForbidden());
         mvc.perform(get("/api/orders/" + id).with(httpBasic("admin", TestAccounts.ADMIN_PASSWORD)))
                 .andExpect(status().isOk());
     }
     @Test void idempotentReplayReturnsSameOrderAndCanRecoverByRequest() throws Exception {
         UUID key = UUID.randomUUID(); String body = orderBody(key, 1); long id = createOrder(body);
-        mvc.perform(post("/api/orders").with(httpBasic("cliente", TestAccounts.USER_PASSWORD))
+        mvc.perform(post("/api/orders").with(httpBasic("user", TestAccounts.USER_PASSWORD))
                 .contentType(APPLICATION_JSON).content(body)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.orderId").value(id));
-        mvc.perform(get("/api/orders/by-request/" + key).with(httpBasic("cliente", TestAccounts.USER_PASSWORD)))
+        mvc.perform(get("/api/orders/by-request/" + key).with(httpBasic("user", TestAccounts.USER_PASSWORD)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.orderId").value(id));
         assertThat(orders.count()).isEqualTo(1);
     }
     @Test void reusingKeyWithDifferentItemsIs409() throws Exception {
         UUID key = UUID.randomUUID(); createOrder(orderBody(key, 1));
-        mvc.perform(post("/api/orders").with(httpBasic("cliente", TestAccounts.USER_PASSWORD))
+        mvc.perform(post("/api/orders").with(httpBasic("user", TestAccounts.USER_PASSWORD))
                 .contentType(APPLICATION_JSON).content(orderBody(key, 2))).andExpect(status().isConflict());
         assertThat(orders.count()).isEqualTo(1);
     }
@@ -204,7 +205,7 @@ class BackendIntegrationTest {
         for (String body : List.of("{\"requestId\":\"" + UUID.randomUUID() + "\",\"items\":[]}",
                 orderBody(UUID.randomUUID(), 0), orderBody(UUID.randomUUID(), 100),
                 "{\"requestId\":\"" + UUID.randomUUID() + "\",\"items\":[null]}")) {
-            mvc.perform(post("/api/orders").with(httpBasic("cliente", TestAccounts.USER_PASSWORD))
+            mvc.perform(post("/api/orders").with(httpBasic("user", TestAccounts.USER_PASSWORD))
                     .contentType(APPLICATION_JSON).content(body)).andExpect(status().isBadRequest());
         }
         assertThat(orders.count()).isZero();
@@ -212,7 +213,7 @@ class BackendIntegrationTest {
     @Test void missingProductRollsBackWholeOrder() throws Exception {
         String body = "{\"requestId\":\"" + UUID.randomUUID() + "\",\"items\":[{\"productId\":" + first().getId()
                 + ",\"quantity\":1},{\"productId\":999999,\"quantity\":1}]}";
-        mvc.perform(post("/api/orders").with(httpBasic("cliente", TestAccounts.USER_PASSWORD))
+        mvc.perform(post("/api/orders").with(httpBasic("user", TestAccounts.USER_PASSWORD))
                 .contentType(APPLICATION_JSON).content(body)).andExpect(status().isNotFound());
         assertThat(orders.count()).isZero();
     }
@@ -223,7 +224,7 @@ class BackendIntegrationTest {
         try {
             List<Future<Long>> results = new ArrayList<>();
             for (int i = 0; i < 4; i++) results.add(pool.submit(() -> {
-                start.await(); return orderService.create("cliente", input).order().orderId();
+                start.await(); return orderService.create("user", input).order().orderId();
             }));
             start.countDown();
             Set<Long> ids = new HashSet<>();
@@ -235,7 +236,7 @@ class BackendIntegrationTest {
         for (String route : List.of("/", "/products", "/products/search?name=cafe", "/cart", "/login"))
             mvc.perform(get(route)).andExpect(status().isOk()).andExpect(content().contentTypeCompatibleWith(TEXT_HTML));
         mvc.perform(get("/admin")).andExpect(status().is3xxRedirection());
-        mvc.perform(get("/admin").with(user("cliente").roles("USER"))).andExpect(status().isForbidden());
+        mvc.perform(get("/admin").with(user("user").roles("USER"))).andExpect(status().isForbidden());
         mvc.perform(get("/admin").with(user("admin").roles("ADMIN"))).andExpect(status().isOk());
     }
     @Test void webLoginAndCsrfStillWork() throws Exception {
@@ -261,10 +262,10 @@ class BackendIntegrationTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("El carrito está vacío")));
     }
     @Test void authenticatedWebCartPersistsAcrossSessions() throws Exception {
-        mvc.perform(post("/cart/add/" + first().getId()).with(user("cliente").roles("USER")).with(csrf()))
+        mvc.perform(post("/cart/add/" + first().getId()).with(user("user").roles("USER")).with(csrf()))
                 .andExpect(status().is3xxRedirection());
         assertThat(jdbc.queryForObject("select count(*) from cart_item", Integer.class)).isEqualTo(1);
-        mvc.perform(get("/cart").with(user("cliente").roles("USER")).session(new MockHttpSession()))
+        mvc.perform(get("/cart").with(user("user").roles("USER")).session(new MockHttpSession()))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Aceite de oliva")));
     }
 }

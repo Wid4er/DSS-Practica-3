@@ -65,13 +65,13 @@ public class SecurityConfig {
     UserDetailsService users(PasswordEncoder encoder,
             @Value("${p3.auth.admin-password:}") String adminPassword,
             @Value("${p3.auth.user-password:}") String userPassword) {
-        // admin/admin es el acceso de demostración local solicitado; otras claves conservan el mínimo.
-        if ((!"admin".equals(adminPassword) && adminPassword.length() < 12) || userPassword.length() < 12) {
-            throw new IllegalStateException("Configura las contraseñas con run-local.sh: admin admite la clave de demo; otras claves requieren 12 caracteres");
+        // Accesos locales de demostración: admin/admin y user/user; otras claves conservan el mínimo.
+        if ((!"admin".equals(adminPassword) && adminPassword.length() < 12) || (!"user".equals(userPassword) && userPassword.length() < 12)) {
+            throw new IllegalStateException("Configura las contraseñas con run-local.sh: admin y user admiten sus claves de demo; otras claves requieren 12 caracteres");
         }
         return new InMemoryUserDetailsManager(
                 User.withUsername("admin").password(encoder.encode(adminPassword)).roles("ADMIN").build(),
-                User.withUsername("cliente").password(encoder.encode(userPassword)).roles("USER").build());
+                User.withUsername("user").password(encoder.encode(userPassword)).roles("USER").build());
     }
 
     private static void jsonError(HttpServletResponse response, int status, String code, String message)

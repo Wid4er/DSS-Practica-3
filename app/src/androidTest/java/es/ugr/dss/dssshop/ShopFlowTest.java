@@ -145,13 +145,13 @@ public class ShopFlowTest {
         SystemClock.sleep(400);
     }
     @Test public void invalidLoginShowsAuthenticationError() {
-        onView(withId(R.id.btnSession)).perform(click()); login("cliente",UUID.randomUUID().toString());
+        onView(withId(R.id.btnSession)).perform(click()); login("user",UUID.randomUUID().toString());
         onView(withId(R.id.txtStatus)).check(matches(withText(containsString("credenciales"))));
         onView(withId(R.id.txtPassword)).check(matches(withText("")));
     }
     @Test public void checkoutRegistersRealOrderAndClearsCartAfterConfirmation() throws Exception {
         addOil(); onView(withId(R.id.btnCart)).perform(click()); onView(withId(R.id.btnCheckout)).perform(click());
-        onView(withId(R.id.btnLogin)).perform(click()); login("cliente",secret("user"));
+        onView(withId(R.id.btnLogin)).perform(click()); login("user",secret("user"));
         onView(withId(R.id.btnConfirm)).perform(click());
         onView(withId(R.id.txtSummary)).check(matches(withText(containsString("Pedido registrado #"))));
         assertEquals(0,app.cart.count()); capture("T10_pedido_confirmado_pixel8_api35");
@@ -201,7 +201,7 @@ public class ShopFlowTest {
         }
     }
     @Test public void userRoleDoesNotExposeAdministration() throws Exception {
-        onView(withId(R.id.btnSession)).perform(click()); login("cliente",secret("user"));
+        onView(withId(R.id.btnSession)).perform(click()); login("user",secret("user"));
         onView(withId(R.id.btnAdmin)).check(matches(withEffectiveVisibility(Visibility.GONE)));
     }
     @Test public void storesLoadFromApiWithoutPretendingMapIsConfigured() throws Exception {

@@ -22,7 +22,7 @@ public class CheckoutTest {
     private CheckoutRepository checkout;
     @Before public void before() throws Exception {
         server=new MockWebServer(); server.start(); preferences=new MemoryPreferences(); session=new SessionManager();
-        Identity identity=new Identity(); identity.username="cliente"; identity.roles=Collections.singletonList("USER"); session.open(identity,"credencial-solo-en-memoria");
+        Identity identity=new Identity(); identity.username="user"; identity.roles=Collections.singletonList("USER"); session.open(identity,"credencial-solo-en-memoria");
         cart=new CartRepository(preferences); cart.add(new Product(1L,"Aceite",new BigDecimal("9.95"),null));
         checkout=new CheckoutRepository(new ApiClient(session,server.url("/").toString(),Runnable::run),session,cart,preferences);
     }

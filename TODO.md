@@ -34,6 +34,7 @@ El desarrollo se organizó por fases, siguiendo los bloques funcionales del guio
 
 ## 5. Acceso y administración
 
+- [x] Configurar `user` / `user` y `admin` / `admin` como accesos locales de demostración.
 - [x] Obtener identidad y roles del backend.
 - [x] Autorizar en servidor las operaciones de administración.
 - [x] Crear, consultar y eliminar productos desde Android.
