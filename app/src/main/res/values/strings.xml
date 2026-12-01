@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DSSShop</string><string name="brand">DSS / SHOP</string>
+    <string name="headline">Tu compra,\na tu ritmo.</string><string name="intro">Una selección para el día a día.</string>
+    <string name="demo_catalogue">CATÁLOGO DE DEMOSTRACIÓN</string><string name="search">Buscar productos</string>
+    <string name="loading">Cargando…</string><string name="retry">Reintentar</string><string name="empty_catalogue">No hay productos para esta búsqueda.</string>
+    <plurals name="product_count"><item quantity="one">%1$d producto</item><item quantity="other">%1$d productos</item></plurals>
+    <string name="add">Añadir</string><string name="delete">Eliminar</string>
+    <string name="image_demo">Ilustración demo</string><string name="no_image">Sin imagen disponible</string>
+    <string name="product_image">Imagen de %1$s</string><string name="add_named">Añadir %1$s al carrito</string>
+    <string name="delete_named">Eliminar %1$s del catálogo</string><string name="added">%1$s añadido al carrito</string>
+    <string name="cart_button">Ver carrito · %1$d</string><string name="maps_button">Puntos de venta</string>
+    <string name="login">Acceder</string><string name="logout">Cerrar sesión</string><string name="admin">Gestionar</string>
+    <string name="back">← Volver</string><string name="cart_title">Tu carrito</string><string name="cart_empty">Tu carrito está vacío. Vuelve al catálogo para elegir productos.</string>
+    <string name="total">Total estimado</string><string name="checkout">Confirmar pedido</string><string name="clear_cart">Vaciar carrito</string>
+    <string name="remove">Quitar</string><string name="minus">−</string><string name="plus">+</string>
+    <string name="decrease_named">Reducir cantidad de %1$s</string><string name="increase_named">Aumentar cantidad de %1$s</string>
+    <string name="unit_price">%1$s / unidad</string><string name="unavailable">Ya no disponible. Quita este artículo para continuar.</string>
+    <string name="checkout_title">Revisa tu pedido</string><string name="checkout_info">El servidor confirmará los precios vigentes y registrará tu pedido. Esta demostración no realiza ningún cobro.</string>
+    <string name="login_to_order">Accede para confirmar</string><string name="check_retry">Comprobar / reintentar</string>
+    <string name="order_confirmed">Pedido registrado #%1$d\nTotal confirmado: %2$s</string>
+    <string name="return_catalogue">Volver al catálogo</string><string name="login_title">Entra en DSSShop</string>
+    <string name="login_info">Usa una cuenta local del backend. La sesión permanece solo en memoria.</string>
+    <string name="username">Usuario</string><string name="password">Contraseña</string><string name="login_success">Sesión iniciada</string>
+    <string name="login_invalid">Introduce usuario y contraseña.</string><string name="admin_title">Gestionar catálogo</string>
+    <string name="product_name">Nombre del producto</string><string name="product_price">Precio en euros</string>
+    <string name="product_image_url">URL de imagen HTTPS (opcional)</string><string name="create_product">Crear producto</string>
+    <string name="invalid_product">Introduce un nombre y un precio positivo con hasta dos decimales.</string>
+    <string name="created">Producto creado y confirmado por el servidor.</string><string name="deleted">Producto eliminado del servidor.</string>
+    <string name="delete_title">¿Eliminar este producto?</string><string name="delete_message">%1$s desaparecerá del catálogo. Los pedidos anteriores se conservarán.</string>
+    <string name="cancel">Cancelar</string><string name="maps_title">Puntos de demostración</string>
+    <string name="maps_info">Ubicaciones ficticias para esta práctica. Elige un punto para obtener indicaciones.</string>
+    <string name="maps_key_missing">El mapa necesita una clave Google Maps. Puedes consultar los puntos y abrir indicaciones.</string>
+    <string name="maps_loading">Cargando mapa…</string><string name="maps_not_loaded">No se pudo cargar el mapa. Comprueba la conexión y su configuración.</string>
+    <string name="my_location">Mi ubicación</string><string name="location_denied">Ubicación no autorizada. Los puntos de demostración siguen disponibles.</string>
+    <string name="location_null">No hay una ubicación reciente. Activa la ubicación o simula una posición en el emulador.</string>
+    <string name="location_disabled">La ubicación está desactivada. Puedes activarla en los ajustes del dispositivo.</string>
+    <string name="location_unavailable">No se pudo obtener la ubicación.</string><string name="directions">Cómo llegar</string>
+    <string name="no_navigation">No se encontró una aplicación para abrir las indicaciones.</string>
+    <string name="store_coordinates">%1$.4f, %2$.4f</string><string name="no_stores">No hay puntos disponibles.</string>
+    <string name="play_services_missing">Google Play Services no está disponible. Puedes usar las indicaciones de la lista.</string>
+    <string name="product_photo">Imagen del producto</string>
+    <string name="invalid_response">El servidor devolvió una respuesta no válida.</string>
+    <string name="pending_cart">Hay un pedido pendiente. Comprueba su estado antes de modificar el carrito.</string>
+    <string name="admin_denied">Tu sesión no permite gestionar productos.</string>
+    <string name="marker_directions">Toca un punto o su botón para obtener indicaciones.</string>
+</resources>

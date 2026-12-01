@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<rect width="640" height="480" rx="32" fill="#f4eade"/>
+<ellipse cx="320" cy="412" rx="178" ry="15" fill="#20382c" opacity=".09"/>
+<path d="M164 312q0-126 156-126t156 126q0 82-156 82t-156-82Z" fill="#bd7e49"/><path d="M174 296q15-118 146-118t146 118q-139 55-292 0" fill="#dfb477"/><path d="M243 219l-20 61m99-78-15 78m88-59-18 60" stroke="#f6dcb7" stroke-width="18" stroke-linecap="round"/>
+<text x="320" y="453" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#58675b" letter-spacing="3">ILUSTRACIÓN · DEMO</text>
+</svg>

@@ -1,0 +1,32 @@
+# Configuración y credenciales locales
+**/.env
+**/.env.*
+**/secrets.properties
+**/local.properties
+**/*.jks
+**/*.keystore
+**/*.p12
+**/*.pem
+
+# Bases, compilaciones y cachés
+**/data/
+**/*.mv.db
+**/*.trace.db
+**/build/
+**/target/
+**/.gradle/
+**/__pycache__/
+**/*.pyc
+**/*.log
+**/*.apk
+**/*.aab
+artifacts/
+
+# Configuración de IDE y herramientas de cada equipo
+**/.idea/
+**/.settings/
+**/.classpath
+**/.project
+.metadata/
+.tools/
+.DS_Store

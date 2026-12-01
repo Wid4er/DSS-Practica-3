@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="20dp" android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/brand" android:textStyle="bold" android:letterSpacing=".12" android:textColor="@color/primary"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnAdmin" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/admin" android:visibility="gone"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnSession" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/login"/>
+    </LinearLayout>
+    <TextView android:id="@+id/txtHeadline" style="@style/ShopTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/headline" android:textSize="34sp" android:layout_marginTop="12dp"/>
+    <TextView android:id="@+id/txtIntro" style="@style/ShopBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/intro" android:layout_marginTop="6dp" android:layout_marginBottom="16dp"/>
+    <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/search" app:boxCornerRadiusTopStart="14dp" app:boxCornerRadiusTopEnd="14dp" app:boxCornerRadiusBottomStart="14dp" app:boxCornerRadiusBottomEnd="14dp">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/txtSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" android:imeOptions="actionDone"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/demo_catalogue" android:textSize="11sp" android:letterSpacing=".08" android:textColor="@color/muted"/>
+        <TextView android:id="@+id/txtCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="@color/muted"/>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="center_horizontal" android:visibility="gone"/>
+    <TextView android:id="@+id/txtStatus" style="@style/ShopBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:accessibilityLiveRegion="polite"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnRetry" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/retry" android:visibility="gone"/>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerProducts" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="8dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="8dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCart" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:text="@string/cart_title"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnMaps" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="52dp" android:layout_marginStart="8dp" android:text="@string/maps_button"/>
+    </LinearLayout>
+</LinearLayout>
